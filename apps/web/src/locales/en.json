@@ -222,6 +222,7 @@
     "close": "Close",
     "description": "Description"
   },
+  "menu": "Menu",
   "hello": {
     "name": "Hello",
     "description": "A text block with one option. Template for writing other blocks.",
@@ -229,6 +230,7 @@
       "text": {
         "title": "Text",
         "description": "A text block with one option.",
+        "empty": "Empty text block",
         "settings": {
           "text": {
             "label": "Text",

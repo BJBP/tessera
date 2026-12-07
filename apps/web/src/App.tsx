@@ -22,7 +22,7 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
 
 export default function App() {
   return (
-    <SessionProvider>
+    <SessionProvider uiStore={uiStore}>
       <UiContext.Provider value={uiStore}>
         <BrowserRouter>
           <Routes>

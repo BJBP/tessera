@@ -18,7 +18,7 @@ import {
   GAP, HEIGHT_PX, HEIGHTS, SPANS, type BlockSettings, type Height, type ScreenEntry, type Span,
 } from '../screenLayout';
 import { blocksOnTop } from '../screenBackground';
-import { UiContext, useDevice } from './context';
+import { UiContext, useDevice, useUi } from './context';
 import type { UiStore } from './uiStore';
 import BackgroundLayer from './BackgroundLayer';
 import BackgroundSettings from './BackgroundSettings';
@@ -136,6 +136,8 @@ export default function BlockScreen({ screenId, title, defaults, blocks, org, on
   // The store comes from the prop when the page is outside a UiContext provider (classic interface), else the context.
   const contextStore = useContext(UiContext);
   const store = uiStore ?? contextStore;
+  /** Only an administrator may save the organization's arrangement of this screen. */
+  const canEdit = useUi((s) => s.shared.canEdit);
   const savedRef = useRef(saved);
   savedRef.current = saved;
   useEffect(() => {
@@ -277,7 +279,7 @@ export default function BlockScreen({ screenId, title, defaults, blocks, org, on
           <div className="grid gap-2 mt-3 sm:max-w-md">
             <Button variant="secondary" className={TAP} onClick={() => setSheet('add')}>{t('block_ui.screen.add')}</Button>
             <Button variant="ghost" className={TAP} onClick={() => { setDraft(base); setNote(t('block_ui.screen.reset_done')); }}>{t('block_ui.screen.reset')}</Button>
-            {onSaveOrg && <Button variant="secondary" className={TAP} onClick={saveForAll}>{t('block_ui.screen.save_org')}</Button>}
+            {onSaveOrg && canEdit && <Button variant="secondary" className={TAP} onClick={saveForAll}>{t('block_ui.screen.save_org')}</Button>}
           </div>
         )}
       </div>

@@ -222,6 +222,7 @@
     "close": "Cerrar",
     "description": "Descripción"
   },
+  "menu": "Menú",
   "hello": {
     "name": "Hola",
     "description": "Un bloque de texto con una opción. Plantilla para escribir otros bloques.",
@@ -229,6 +230,7 @@
       "text": {
         "title": "Texto",
         "description": "Un bloque de texto con una opción.",
+        "empty": "Bloque de texto vacío",
         "settings": {
           "text": {
             "label": "Texto",

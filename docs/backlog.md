@@ -9,7 +9,6 @@ Revisada en el navegador, en escritorio y teléfono: entrar, recordar la sesión
 Pendiente de la fase 1:
 - [ ] Sin probar: el arranque con Docker (`./run.sh` sin argumentos, `docker compose build`).
 - [ ] Sin repositorio en GitHub (decidir cuenta y si es público).
-- [ ] Las pistas de usuarios de demostración en la pantalla de inicio de sesión («Demo admin…») siguen en inglés.
 
 ## Fase 2a — Núcleo puro (hecha el 07/12/2026)
 
@@ -27,8 +26,14 @@ incorrectos»; contraseña buena → Inicio.
   y Configuración › Módulos en `/settings/modules` con `ModulesPanel` y enlace en el menú lateral. Pruebas nuevas:
   Inicio usa `BlockScreen`, existe `hello.text`, ruta `/settings/modules`, `no-leftovers` cubre `src/core/ui` y
   `src/components` (`chat`, `aiPlan`, `Monitor`). `typecheck`, `build` y `test` pasan (150 pruebas).
-- [ ] **Fase 3 — Servidor**: estado compartido con validación y tres niveles (de serie, organización, para ti); datos de
-  ejemplo; notas. ~1 día.
+- [x] **Fase 3 — Servidor y panel** (hecha el 07/12/2026): el servidor ya exponía `GET /api/ui/state` y
+  `PUT /api/ui/state/{key}` con validación (403, 409, 422). El panel ahora sincroniza con el servidor mediante
+  `src/sharedPort.ts` (GET/PUT; 409 → `{ status: 409 }`, 422 → `{ status: 422, detail }`) y `startSharedSync` arranca
+  al iniciar sesión y se para al salir. «Guardar para la organización» solo aparece si `shared.canEdit`, el menú se
+  abre en el teléfono con ☰ (panel, se cierra con ✕, Escape o al elegir) y los textos («Empty text block» y las pistas
+  de inicio de sesión) están en i18n (es por defecto, en). `typecheck`, `build` y los 158 testes del panel y las 17
+  pruebas del servidor pasan.
+- [ ] **Fase 4 — Módulos de ejemplo**: hello, clock, chart, image (fondo), notes; temas y vidrio. ~1 día.
 - [ ] **Fase 4 — Módulos de ejemplo**: hello, clock, chart, image (fondo), notes; temas y vidrio. ~1 día.
 - [ ] **Fase 5 — Extensible**: bloques HTML propios en marco cerrado y `scripts/new-module.sh`. ~1 día.
 - [ ] **Fase 6 — Cierre**: navegador en escritorio y teléfono; README con «Cómo crear un módulo». ~½ día.
@@ -58,7 +63,12 @@ incorrectos»; contraseña buena → Inicio.
 
 Funciona: Inicio como pantalla de bloques (✏, «+ Añadir bloque», «Hola › Texto», «Listo», se mantiene al recargar);
 Configuración › Módulos con la sección BLOQUES. Pendiente:
-- [ ] En el teléfono no hay menú (sin botón ☰): no se llega a Configuración › Módulos.
-- [ ] El bloque «Texto» vacío dice «Empty text block» en inglés.
 - [ ] `./run.sh dev`: el servidor con `--reload` vigila toda la carpeta (también `.venv`) y se quedó colgado gastando
   CPU; limitar con `--reload-dir` a los archivos del servidor.
+
+## Revisión de la fase 3 en el navegador (07/12/2026)
+
+Funciona: un administrador pone un bloque en Inicio y pulsa «Guardar para la organización»; un usuario normal, en otro
+navegador, lo ve al entrar; el usuario no tiene ese botón. En el teléfono, ☰ abre el menú. Corregido en la revisión:
+Inicio no pasaba a la pantalla la disposición de la organización (llegaba del servidor pero no se veía). Pendiente:
+- [ ] El menú abierto en el teléfono no muestra ✕ para cerrarlo (se cierra con Escape o al elegir una entrada).

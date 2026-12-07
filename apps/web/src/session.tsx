@@ -1,7 +1,10 @@
-import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { apiFetch } from "./api";
+import { sharedPort } from "./sharedPort";
+import { startSharedSync } from "./core/sharedSync";
 import { USER_KEY, clearSession, getToken, saveSession } from "./auth";
 import type { User } from "./types";
+import type { UiStore } from "./core/ui/uiStore";
 
 interface SessionContextType {
   user: User | null;
@@ -12,9 +15,10 @@ interface SessionContextType {
 
 const SessionContext = createContext<SessionContextType | null>(null);
 
-export function SessionProvider({ children }: { children: React.ReactNode }) {
+export function SessionProvider({ children, uiStore }: { children: React.ReactNode; uiStore: UiStore }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+  const stopSync = useRef(() => {});
 
   useEffect(() => {
     let mounted = true;
@@ -57,9 +61,13 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
   const signIn = useCallback((token: string, userData: User) => {
     saveSession(token, userData);
     setUser(userData);
-  }, []);
+    // Sync the organization's copy with the server while the session lasts.
+    stopSync.current = startSharedSync(uiStore, sharedPort);
+  }, [uiStore]);
 
   const signOut = useCallback(() => {
+    stopSync.current();
+    stopSync.current = () => {};
     clearSession();
     setUser(null);
   }, []);

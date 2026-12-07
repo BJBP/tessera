@@ -1,4 +1,4 @@
-import { getToken } from "./auth";
+import { getToken } from "./auth.ts";
 
 /**
  * Call the server with relative routes (`/api/...`).

@@ -53,3 +53,23 @@ for (const lang of ["es", "en"]) {
 test("Spanish is the default language", () => {
   assert.ok(/lng:\s*"es"/.test(src), "i18n.ts defaults to Spanish");
 });
+
+const esLocales = JSON.parse(fs.readFileSync(path.join(root, "src", "locales", "es.json"), "utf8"));
+const enLocales = JSON.parse(fs.readFileSync(path.join(root, "src", "locales", "en.json"), "utf8"));
+
+test("the new i18n keys exist in es and en", () => {
+  for (const [lang, resources] of [["es", esLocales], ["en", enLocales]]) {
+    assert.ok(resources.menu, `the ${lang} locales have the menu key`);
+    assert.ok(resources.hello.blocks.text.empty, `the ${lang} locales have hello.blocks.text.empty`);
+  }
+});
+
+test("the login hints are in English in en and in Spanish in es", () => {
+  const hints = {};
+  for (const m of src.matchAll(/demo(Admin|User):\s*"([^"]*)"/g)) {
+    hints[m[1]] = hints[m[1]] || [];
+    hints[m[1]].push(m[2]);
+  }
+  assert.deepEqual(hints.Admin, ["Demo admin: admin@example.com / admin123", "Admin de prueba: admin@example.com / admin123"]);
+  assert.deepEqual(hints.User, ["Demo user: user@example.com / user123", "Usuario de prueba: user@example.com / user123"]);
+});
