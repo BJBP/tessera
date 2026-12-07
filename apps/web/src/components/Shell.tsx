@@ -93,6 +93,11 @@ export default function Shell() {
                 {t(page.title)}
               </NavLink>
             ))}
+            {user.role === "admin" && (
+              <NavLink to="/creator" onClick={closeMenu} className={({ isActive }) => LINK(isActive)}>
+                {t("creator.menu")}
+              </NavLink>
+            )}
             <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground px-4 mb-2 mt-6">
               {t("settings")}
             </div>

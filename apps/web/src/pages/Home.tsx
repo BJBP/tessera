@@ -6,6 +6,8 @@ import { useModuleStatuses, useUi } from "../core/ui/context";
 import { isUsable } from "../core/moduleRegistry";
 import { parseScreen } from "../core/screenLayout";
 import { MODULES, hasFeature } from "../modules";
+import HtmlBlockFrame from "../htmlBlocks/HtmlBlockFrame";
+import { useHtmlBlocks } from "../htmlBlocks/useHtmlBlocks";
 
 export default function Home() {
   const { t } = useTranslation();
@@ -15,8 +17,9 @@ export default function Home() {
   const orgRaw = useUi((s) => s.screens['home'] ?? null);
   const org = useMemo(() => parseScreen(orgRaw), [orgRaw]);
   const statuses = useModuleStatuses(hasFeature);
+  const htmlBlocks = useHtmlBlocks();
   // The block-screen blocks of every usable module, translated for the picker.
-  const blocks = useMemo<ScreenBlock[]>(() => MODULES
+  const moduleBlocks = useMemo<ScreenBlock[]>(() => MODULES
     .filter((m) => isUsable(statuses[m.id]))
     .flatMap((m) => (m.screenBlocks ?? []).map((b) => ({
       id: b.id,
@@ -31,6 +34,20 @@ export default function Home() {
       Component: b.Component,
       Settings: b.Settings,
     }))), [statuses, t]);
+  // The organization's HTML blocks («Mis bloques»): id `html:<n>`, drawn in a sandboxed frame.
+  const blocks = useMemo<ScreenBlock[]>(() => [
+    ...moduleBlocks,
+    ...htmlBlocks.items.map((b): ScreenBlock => ({
+      id: `html:${b.id}`,
+      label: b.name,
+      group: t("html_blocks.group"),
+      keywords: "",
+      reads: b.reads,
+      format: "html",
+      mine: true,
+      Component: () => <HtmlBlockFrame html={b.html} reads={b.reads} title={b.name} />,
+    })),
+  ], [moduleBlocks, htmlBlocks.items, t]);
   return (
     <BlockScreen
       screenId="home"
@@ -38,6 +55,7 @@ export default function Home() {
       defaults={[]}
       org={org}
       blocks={blocks}
+      loading={htmlBlocks.loading}
       onSaveOrg={(entries) => saveOrgScreen("home", JSON.stringify(entries))}
     />
   );

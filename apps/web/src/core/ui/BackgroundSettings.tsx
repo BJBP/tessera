@@ -117,7 +117,7 @@ export default function BackgroundSettings({ entry, free, byId, canBeBackground,
           <Action label={t('block_ui.screen.down', { name: nameOf(item.block) })} disabled={index === count - 1}
             onClick={() => setAnchors(shiftOnTop(anchors, item.block, 1))}>↓</Action>
           <Action label={t('block_ui.screen.move', { name: nameOf(item.block) })}
-            onClick={() => setNav({ kind: 'move', block: item.block })}>{t('block_ui.screen.move')}</Action>
+            onClick={() => setNav({ kind: 'move', block: item.block })}>{t('block_ui.screen.move', { name: nameOf(item.block) })}</Action>
           <Action label={t('block_ui.screen.remove', { name: nameOf(item.block) })}
             onClick={() => setAnchors(removeOnTop(anchors, item.block))}>✕</Action>
         </div>

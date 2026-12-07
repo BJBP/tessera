@@ -20,7 +20,8 @@ export const SIDE_LEGEND_MIN_WIDTH = 300;
 /** Height of one legend row, in pixels. */
 export const LEGEND_ROW_HEIGHT = 16;
 
-const TOP_PAD = 8;
+/** Room above the plot for the value written over the tallest bar or point (11 px text). */
+const TOP_PAD = 20;
 const LABEL_SPACE = 24;
 
 /** True when the pie legend goes at the side of the pie. */

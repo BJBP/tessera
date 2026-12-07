@@ -309,7 +309,8 @@ export default function BlockScreen({ screenId, title, defaults, blocks, org, on
         </Modal>
       )}
 
-      <Modal open={!!gearEntry} onClose={() => setSheet(null)} title={gearEntry ? nameOf(gearEntry) : ''} size="md">
+      <Modal open={!!gearEntry} onClose={() => setSheet(null)} title={gearEntry ? nameOf(gearEntry) : ''} size="md"
+        contentClassName="px-4 sm:px-6 py-4">
         {gearEntry && (
           <div className="grid gap-2">
             <p className="text-sm font-medium">{t('block_ui.screen.width')}</p>

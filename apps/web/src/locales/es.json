@@ -1,4 +1,58 @@
 {
+  "html_blocks": {
+    "group": "Mis bloques",
+    "error": {
+      "session": "Vuelve a iniciar sesión.",
+      "admin_only": "Solo los administradores pueden cambiar los bloques HTML.",
+      "not_found": "Ese bloque ya no existe. Recarga la página.",
+      "name_length": "El nombre debe tener entre 1 y 60 caracteres.",
+      "empty": "El HTML está vacío.",
+      "too_big": "El HTML supera los 64 KB.",
+      "nul": "El HTML contiene un carácter no permitido.",
+      "reads_repeated_tag": "Declara la etiqueta tessera-reads una sola vez.",
+      "reads_unknown_source": "Solo se pueden leer «samples» y «notes».",
+      "reads_duplicate": "Cada fuente se declara una sola vez.",
+      "network": "No se pudo contactar con el servidor.",
+      "server": "El servidor no aceptó el bloque."
+    }
+  },
+  "creator": {
+    "menu": "Creador",
+    "title": "Creador",
+    "intro": "Crea bloques HTML propios para tus pantallas. Todos los ven en «+ Añadir bloque»; solo los administradores los cambian.",
+    "admin_only": "Solo los administradores pueden usar el Creador.",
+    "list": "Bloques HTML de la organización",
+    "none": "Todavía no hay bloques HTML.",
+    "loading": "Cargando bloques…",
+    "new": "+ Nuevo bloque",
+    "edit": "Editar",
+    "delete": "Borrar",
+    "confirm_delete": "¿Borrar el bloque «{{name}}»? Deja de aparecer en las pantallas.",
+    "reads": "Lee: {{list}}",
+    "reads_none": "No lee datos",
+    "form_new": "Bloque nuevo",
+    "form_edit": "Editar bloque",
+    "name": "Nombre",
+    "name_hint": "De 1 a {{max}} caracteres.",
+    "html": "HTML",
+    "html_hint": "Una sola página HTML, con su CSS y su JavaScript dentro. Máximo 64 KB.",
+    "example": "Cargar plantilla de ejemplo",
+    "example_name": "Ejemplo de ventas",
+    "refresh_preview": "Actualizar vista previa",
+    "save": "Guardar",
+    "saved": "Bloque guardado. Aparece en «+ Añadir bloque».",
+    "preview": "Vista previa",
+    "preview_empty": "Escribe el HTML y pulsa «Actualizar vista previa».",
+    "help": {
+      "title": "Qué puede hacer un bloque",
+      "can": "Puede mostrar texto, tablas, gráficos (SVG o canvas) y usar su propio CSS y JavaScript.",
+      "cannot": "No puede abrir otras páginas, enviar datos fuera ni cargar archivos de otros sitios. Solo puede usar imágenes en línea (data:).",
+      "reads": "Para leer datos, declara cuáles necesita:",
+      "sources": "samples: ventas de ejemplo (etiqueta y valor). notes: tus notas.",
+      "ask": "Para pedir los datos, envía un mensaje al panel:",
+      "reply": "El panel responde con { type: \"tessera:reply\", id, rows } o, si no puede, con { type: \"tessera:reply\", id, error }. Errores: not_declared, unknown_source, too_many, load_failed."
+    }
+  },
   "block_ui": {
     "screen": {
       "height": "Alto",
@@ -91,7 +145,18 @@
       "phone_float": "Flotante",
       "phone_sheet": "En la hoja inferior",
       "phone_hidden": "Oculto",
-      "covers_warning": "Tapa gran parte del fondo"
+      "covers_warning": "Tapa gran parte del fondo",
+      "block_title": "Título del bloque",
+      "anchor_tl": "Arriba a la izquierda",
+      "anchor_t": "Arriba",
+      "anchor_tr": "Arriba a la derecha",
+      "anchor_l": "A la izquierda",
+      "anchor_c": "Centro",
+      "anchor_r": "A la derecha",
+      "anchor_bl": "Abajo a la izquierda",
+      "anchor_b": "Abajo",
+      "anchor_br": "Abajo a la derecha",
+      "move": "Mover «{{name}}»"
     },
     "modules": {
       "tab": "Módulos",
@@ -133,7 +198,8 @@
       "menu_value_hidden": "Oculto",
       "menu_value_follow": "Como la organización",
       "menu_result_shown": "En tu menú: se ve (por: {{by}})",
-      "menu_result_hidden": "En tu menú: no se ve (por: {{by}})"
+      "menu_result_hidden": "En tu menú: no se ve (por: {{by}})",
+      "also_delete": "Borrar también los {{count}} datos guardados"
     },
     "kind": {
       "blocks": "BLOQUES",
@@ -265,6 +331,15 @@
     "description": "Un gráfico de barras, línea o tarta con datos de ejemplo.",
     "loading": "Cargando datos…",
     "error": "No se pudieron cargar los datos del gráfico.",
+    "months": {
+      "m1": "Ene",
+      "m2": "Feb",
+      "m3": "Mar",
+      "m4": "Abr",
+      "m5": "May",
+      "m6": "Jun",
+      "m7": "Jul"
+    },
     "series": {
       "sales": "Ventas",
       "visits": "Visitas"

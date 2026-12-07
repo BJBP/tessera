@@ -1,4 +1,58 @@
 {
+  "html_blocks": {
+    "group": "My blocks",
+    "error": {
+      "session": "Sign in again.",
+      "admin_only": "Only administrators can change HTML blocks.",
+      "not_found": "That block no longer exists. Reload the page.",
+      "name_length": "The name must have between 1 and 60 characters.",
+      "empty": "The HTML is empty.",
+      "too_big": "The HTML is larger than 64 KB.",
+      "nul": "The HTML contains a character that is not allowed.",
+      "reads_repeated_tag": "Declare the tessera-reads tag only once.",
+      "reads_unknown_source": "Only «samples» and «notes» can be read.",
+      "reads_duplicate": "Each source is declared only once.",
+      "network": "Could not reach the server.",
+      "server": "The server did not accept the block."
+    }
+  },
+  "creator": {
+    "menu": "Creator",
+    "title": "Creator",
+    "intro": "Create your own HTML blocks for your screens. Everyone finds them in «+ Add block»; only administrators change them.",
+    "admin_only": "Only administrators can use the Creator.",
+    "list": "The organization's HTML blocks",
+    "none": "There are no HTML blocks yet.",
+    "loading": "Loading blocks…",
+    "new": "+ New block",
+    "edit": "Edit",
+    "delete": "Delete",
+    "confirm_delete": "Delete the block «{{name}}»? It stops showing on the screens.",
+    "reads": "Reads: {{list}}",
+    "reads_none": "Reads no data",
+    "form_new": "New block",
+    "form_edit": "Edit block",
+    "name": "Name",
+    "name_hint": "From 1 to {{max}} characters.",
+    "html": "HTML",
+    "html_hint": "One HTML page, with its CSS and JavaScript inside. 64 KB at most.",
+    "example": "Load example template",
+    "example_name": "Sales example",
+    "refresh_preview": "Refresh preview",
+    "save": "Save",
+    "saved": "Block saved. It appears in «+ Add block».",
+    "preview": "Preview",
+    "preview_empty": "Write the HTML and press «Refresh preview».",
+    "help": {
+      "title": "What a block can do",
+      "can": "It can show text, tables, charts (SVG or canvas) and use its own CSS and JavaScript.",
+      "cannot": "It cannot open other pages, send data out or load files from other sites. It can only use inline images (data:).",
+      "reads": "To read data, declare which data it needs:",
+      "sources": "samples: example sales (label and value). notes: your notes.",
+      "ask": "To ask for the data, send a message to the panel:",
+      "reply": "The panel answers with { type: \"tessera:reply\", id, rows } or, when it cannot, with { type: \"tessera:reply\", id, error }. Errors: not_declared, unknown_source, too_many, load_failed."
+    }
+  },
   "block_ui": {
     "screen": {
       "height": "Height",
@@ -91,7 +145,18 @@
       "phone_float": "Floating",
       "phone_sheet": "In the bottom sheet",
       "phone_hidden": "Hidden",
-      "covers_warning": "Covers most of the background"
+      "covers_warning": "Covers most of the background",
+      "block_title": "Block title",
+      "anchor_tl": "Top left",
+      "anchor_t": "Top",
+      "anchor_tr": "Top right",
+      "anchor_l": "Left",
+      "anchor_c": "Center",
+      "anchor_r": "Right",
+      "anchor_bl": "Bottom left",
+      "anchor_b": "Bottom",
+      "anchor_br": "Bottom right",
+      "move": "Move «{{name}}»"
     },
     "modules": {
       "tab": "Modules",
@@ -133,7 +198,8 @@
       "menu_value_hidden": "Hidden",
       "menu_value_follow": "Like the organization",
       "menu_result_shown": "In your menu: shown (by: {{by}})",
-      "menu_result_hidden": "In your menu: hidden (by: {{by}})"
+      "menu_result_hidden": "In your menu: hidden (by: {{by}})",
+      "also_delete": "Also delete the {{count}} saved data items"
     },
     "kind": {
       "blocks": "BLOCKS",
@@ -265,6 +331,15 @@
     "description": "A bar, line or pie chart with example data.",
     "loading": "Loading data…",
     "error": "The chart data could not be loaded.",
+    "months": {
+      "m1": "Jan",
+      "m2": "Feb",
+      "m3": "Mar",
+      "m4": "Apr",
+      "m5": "May",
+      "m6": "Jun",
+      "m7": "Jul"
+    },
     "series": {
       "sales": "Sales",
       "visits": "Visits"

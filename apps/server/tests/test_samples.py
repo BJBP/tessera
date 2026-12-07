@@ -12,8 +12,8 @@ def test_sales_series():
     assert got.status_code == 200, got.text
     points = got.json()
     assert len(points) == 7
-    assert points[0] == {"label": "Jan", "value": 45}
-    assert points[-1] == {"label": "Jul", "value": 65}
+    assert points[0] == {"label": "m1", "value": 45}
+    assert points[-1] == {"label": "m7", "value": 65}
     for point in points:
         assert set(point) == {"label", "value"}
         assert isinstance(point["label"], str) and len(point["label"]) > 0
@@ -25,8 +25,8 @@ def test_visits_series():
     assert got.status_code == 200, got.text
     points = got.json()
     assert len(points) == 7
-    assert points[0] == {"label": "Jan", "value": 120}
-    assert points[-1] == {"label": "Jul", "value": 210}
+    assert points[0] == {"label": "m1", "value": 120}
+    assert points[-1] == {"label": "m7", "value": 210}
     for point in points:
         assert set(point) == {"label", "value"}
 

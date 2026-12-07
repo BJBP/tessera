@@ -127,6 +127,19 @@ tessera/
    ```
    Verificación: `npm run typecheck && npm run build && npm test` del panel; `pytest -q` del servidor.
 5. **Bloques HTML propios** (creador y marco cerrado) y `scripts/new-module.sh`. ~1 día.
+   Estado: hecha el 07/12/2026, sin revisar en el navegador (no se arrancaron servidores).
+   - Servidor: `apps/server/html_blocks.py` (`/api/html-blocks`, cualquier sesión lee, solo administradores escriben: 403)
+     y `html_block_rules.py` (reglas de tamaño, marcado y `tessera-reads`). La tabla `html_blocks` está en `db.py`.
+     Los errores llevan un código (`name_length`, `reads_unknown_source`…) que el panel traduce; los mensajes de
+     `notes` y `ui_state` siguen en español.
+   - Decisiones tomadas: el servidor calcula `reads` y lo devuelve con cada bloque; `samples` es la serie de ventas;
+     el marco lleva una política de contenido (`default-src 'none'`): aunque un bloque tenga scripts, no puede enviar
+     datos a otro sitio. Las peticiones de datos se limitan a 60 por minuto.
+   - Panel: `core/htmlBlocks.ts` (reglas puras), `htmlBlocks/` (API, marco y hook), `pages/Creator.tsx` (`/creator`;
+     el enlace del menú solo lo ve un administrador). Los bloques HTML aparecen en Inicio, en «+ Añadir bloque», en el
+     grupo «Mis bloques».
+   - Script: `scripts/new-module.sh <id>` valida el id, falla si el módulo ya existe, escribe los archivos y después
+     edita `index.ts` y las traducciones; si ya están, no los duplica.
 6. **Cierre**: navegador en escritorio y teléfono, README con «Cómo crear un módulo», backlog. ~medio día.
 
 Total ~6 días, delegado en OpenCode con revisión en el navegador en cada fase (copiando en Tessera el script de

@@ -17,6 +17,17 @@ CREATE TABLE IF NOT EXISTS ui_state (
 )
 """
 
+# HTML blocks written by administrators and shared by the whole organization.
+_HTML_BLOCKS_SCHEMA = """
+CREATE TABLE IF NOT EXISTS html_blocks (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    html TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
+)
+"""
+
 
 def data_dir() -> str:
     return os.getenv("DATA_DIR", "./data")
@@ -33,5 +44,6 @@ def connect() -> sqlite3.Connection:
     conn = sqlite3.connect(db_path())
     conn.row_factory = sqlite3.Row
     conn.execute(_SCHEMA)
+    conn.execute(_HTML_BLOCKS_SCHEMA)
     conn.commit()
     return conn

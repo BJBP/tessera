@@ -55,6 +55,8 @@ export default function ChartBlock({ settings }: { settings?: BlockSettings }) {
 
   const { width, height } = box;
   const ready = points !== null && width > 0 && height > 0;
+  // The server sends neutral keys ("m1" to "m7"); the chart names them in the language of the interface.
+  const named = (points ?? []).map((p) => ({ ...p, label: t(`chart.months.${p.label}`, { defaultValue: p.label }) }));
 
   return (
     <div ref={boxRef} className="w-full h-full min-h-[180px]">
@@ -62,7 +64,7 @@ export default function ChartBlock({ settings }: { settings?: BlockSettings }) {
       {!failed && points === null && <p className="p-3 text-sm text-muted-foreground">{t("chart.loading")}</p>}
       {ready && (
         <svg width={width} height={height} role="img" aria-label={`${t(`chart.series.${series}`)} · ${t(`chart.kinds.${kind}`)}`}>
-          {kind === "bar" && barRects(points, width, height).map((r) => (
+          {kind === "bar" && barRects(named, width, height).map((r) => (
             <g key={r.label}>
               <rect x={r.x} y={r.y} width={r.width} height={r.height} rx={3} fill="var(--color-primary)" />
               <text x={r.x + r.width / 2} y={r.y - 4} textAnchor="middle" style={TEXT_STYLE}>{r.value}</text>
@@ -72,8 +74,8 @@ export default function ChartBlock({ settings }: { settings?: BlockSettings }) {
           {kind === "line" && (
             <>
               <polyline fill="none" stroke="var(--color-primary)" strokeWidth={2}
-                points={linePoints(points, width, height).map((p) => `${p.x},${p.y}`).join(" ")} />
-              {linePoints(points, width, height).map((p) => (
+                points={linePoints(named, width, height).map((p) => `${p.x},${p.y}`).join(" ")} />
+              {linePoints(named, width, height).map((p) => (
                 <g key={p.label}>
                   <circle cx={p.x} cy={p.y} r={3.5} fill="var(--color-primary)" />
                   <text x={p.x} y={p.y - 7} textAnchor="middle" style={TEXT_STYLE}>{p.value}</text>
@@ -83,7 +85,7 @@ export default function ChartBlock({ settings }: { settings?: BlockSettings }) {
             </>
           )}
           {kind === "pie" && (() => {
-            const slices = pieSlices(points);
+            const slices = pieSlices(named);
             const layout = pieLayout(width, height, slices.length);
             return (
               <>

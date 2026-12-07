@@ -11,6 +11,9 @@ Tessera es un esqueleto (fase 1) para paneles web modulares: servidor FastAPI + 
 - `apps/server/` — servidor FastAPI (Python 3.12): `/api/health`, login de demostración con JWT, `/api/auth/me`.
 - `apps/web/` — panel Vite + React 18 + TypeScript estricto: login, marco (barra superior, barra lateral vacía, página Inicio).
 - `modules/<id>/module.json` — módulos (fase 2+).
+- `scripts/new-module.sh <id>` — crea un módulo nuevo desde una plantilla (`--help` explica el uso).
+- `apps/server/html_blocks.py` y `html_block_rules.py` — bloques HTML de la organización (`/api/html-blocks`).
+- `apps/web/src/htmlBlocks/` — marco sandbox de los bloques HTML, API y hook; `apps/web/src/pages/Creator.tsx` (`/creator`, solo administradores).
 - `apps/web/src/core/` — núcleo puro en `.ts` que no importa React, para probar con `node --test`.
 - `apps/web/tests/*.test.cjs` — pruebas del panel con `node:test`.
 - `apps/server/tests/` — pruebas del servidor con `pytest`.

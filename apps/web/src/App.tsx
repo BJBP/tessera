@@ -5,6 +5,7 @@ import Login from "./pages/Login";
 import Shell from "./components/Shell";
 import Home from "./pages/Home";
 import ModulesSettings from "./pages/ModulesSettings";
+import Creator from "./pages/Creator";
 import { createUiStore } from "./core/ui/uiStore";
 import { localUiStore } from "./core/storage/localUiStore";
 import { UiContext } from "./core/ui/context";
@@ -33,6 +34,8 @@ function AppRoutes() {
       <Route path="/" element={<ProtectedRoute><Shell /></ProtectedRoute>}>
         <Route index element={<Home />} />
         <Route path="settings/modules" element={<ModulesSettings />} />
+        {/* Administrators only: the page itself shows a message to everyone else. */}
+        <Route path="creator" element={<Creator />} />
         {pages.map((page) => {
           const Page = page.Component as unknown as ComponentType;
           return <Route key={page.path} path={page.path.replace(/^\//, "")} element={<Page />} />;

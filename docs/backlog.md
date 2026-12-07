@@ -33,34 +33,36 @@ incorrectos»; contraseña buena → Inicio.
   abre en el teléfono con ☰ (panel, se cierra con ✕, Escape o al elegir) y los textos («Empty text block» y las pistas
   de inicio de sesión) están en i18n (es por defecto, en). `typecheck`, `build` y los 158 testes del panel y las 17
   pruebas del servidor pasan.
-- [x] **Fase 4 — Módulos de ejemplo** (hecha el 07/12/2026, sin revisar en el navegador): registro `apps/web/src/modules/index.ts`
-  (`MODULES`) usado por el store, Inicio y Configuración › Módulos; `hello`, `clock` (reloj de 12 o 24 h con zona horaria),
-  `chart` (barras, línea o tarta con datos del servidor), `image` (fondo con bloques encima) y `notes` (página `/notes`
-  con las notas del servidor; cada usuario solo ve, edita y borra las suyas). Cada módulo tiene `modules/<id>/module.json`.
-  Tema claro y oscuro en la barra superior (`tessera:theme`). Pruebas: 196 del panel y 26 del servidor, todas pasan.
-- [ ] **Fase 5 — Extensible**: bloques HTML propios en marco cerrado y `scripts/new-module.sh`. ~1 día.
+- [x] **Fase 4 — Módulos de ejemplo** (hecha el 07/12/2026; revisión en el navegador parcial, ver abajo): registro
+  `apps/web/src/modules/index.ts` (`MODULES`) usado por el store, Inicio y Configuración › Módulos; `hello`, `clock`
+  (reloj de 12 o 24 h con zona horaria), `chart` (barras, línea o tarta con datos del servidor), `image` (fondo con
+  bloques encima) y `notes` (página `/notes` con las notas del servidor; cada usuario solo ve, edita y borra las suyas).
+  Cada módulo tiene `modules/<id>/module.json`. Tema claro y oscuro en la barra superior (`tessera:theme`).
+- [ ] **Fase 5 — Extensible** (hecha el 07/12/2026, sin revisar en el navegador): bloques HTML propios en marco cerrado,
+  página Creador (`/creator`, solo administradores) y `scripts/new-module.sh`. Detalle en el plan, fase 5.
 - [ ] **Fase 6 — Cierre**: navegador en escritorio y teléfono; README con «Cómo crear un módulo». ~½ día.
 
-## Sugerencias (fuera del plan, por orden de valor)
+## Pendiente de la fase 5
 
-- [ ] **CLI `tessera`** (después de la fase 3, usa su estado compartido): listar módulos, activarlos o desactivarlos,
-  crear pantallas, añadir o quitar bloques y cambiar sus opciones, con salida en JSON (`--json`). Facilita que un agente
-  de IA maneje el proyecto sin navegador. Con pruebas sin red. Hecha con **Typer** (MIT) sobre las mismas rutas del
-  servidor.
-- [ ] **Servidor MCP** sobre la misma lógica de la CLI: las mismas acciones como herramientas para una IA. Con
-  **fastapi_mcp** (MIT), que convierte las rutas de FastAPI en herramientas MCP casi sin código (comprobar licencia y
-  actividad antes de integrarlo).
-- Revisado el 07/12/2026: ningún software hace lo mismo que Tessera (Grafana, Appsmith, Budibase, ToolJet, Directus,
-  Backstage y Refine cubren partes; varios con licencias AGPL, GPL o BSL). Si un proyecto es solo de métricas, Grafana
-  puede bastar sin programar.
-- [ ] **CI en GitHub**: tipos, pruebas del panel y del servidor en cada cambio. Conviene junto a la fase 2.
-- [ ] **Usuarios y permisos reales**: usuarios en la base de datos, roles (administrador, usuario) y permisos que
-  declara cada módulo. Hoy solo hay usuarios de demostración.
-- [ ] **Migraciones de la base de datos** (Alembic) para que cada proyecto pueda cambiar sus tablas sin perder datos.
-- [ ] **Cómo llegan las mejoras del núcleo a los proyectos ya creados**: a mano al principio; paquete `@tessera/core`
-  cuando el núcleo se estabilice (el nombre `tessera` en npm está ocupado; el ámbito `@tessera` estaba libre).
-- [ ] Módulos opcionales más adelante: chat de IA con respuestas hechas de bloques, paquete `.zip` de módulo,
-  exportar e importar pantallas.
+Sin revisar en el navegador: no se arrancaron servidores. Probar con `./run.sh dev`:
+- [ ] Creador: crear un bloque con la plantilla de ejemplo, ver la vista previa, editarlo, borrarlo; con un usuario
+  normal, `/creator` solo muestra «Solo los administradores…» y el menú no tiene el enlace.
+- [ ] «+ Añadir bloque» muestra el bloque en el grupo «Mis bloques» con la etiqueta HTML; la plantilla pide las ventas
+  y dibuja las barras.
+- [ ] Un bloque que pide `notes` sin declararlo recibe `not_declared`; uno con errores se rechaza con su mensaje.
+- [ ] Qué pasa en Inicio cuando se borra un bloque que ya estaba en la pantalla (debería verse «no disponible»).
+- [ ] `scripts/new-module.sh demo` en una copia del repositorio: el módulo aparece en Configuración › Módulos y en
+  «+ Añadir bloque». Después de crearlo, `npm run typecheck` debe pasar.
+
+Sugerencias de la fase 5:
+- [ ] Limitar cuántos bloques HTML puede crear la organización (hoy no hay tope).
+- [ ] Un bloque no puede pedir una serie concreta de ventas: `samples` devuelve siempre la serie `sales`. Si hace
+  falta elegir, añadir parámetros a la petición.
+- [ ] Si el script falla después de crear los archivos (al editar `index.ts` o las traducciones), queda a medias: se
+  borra la carpeta nueva a mano. Valorar comprobar la escritura antes de empezar.
+- [ ] `module.json` y `manifest.ts` siguen repitiendo los mismos datos (el script los escribe a la vez). Una sola fuente
+  sería mejor: que el manifiesto lea `module.json`.
+- [ ] La página Creador y el marco no tienen pruebas de componentes React (ver «Conocido»).
 
 ## Revisión de la fase 2b en el navegador (07/12/2026)
 
@@ -78,19 +80,20 @@ Inicio no pasaba a la pantalla la disposición de la organización (llegaba del 
 
 ## Pendiente de la fase 4
 
-Sin probar en el navegador: no se arrancaron servidores. Revisar:
+Sin revisar en el navegador: no se arrancaron servidores. Las traducciones que faltaban, los márgenes del ⚙ y el gráfico
+(margen superior y meses traducidos) se corrigieron en la fase 5 y tienen pruebas. Revisar:
 - [ ] Inicio: los bloques de los cinco módulos aparecen en «+ Añadir bloque»; el reloj avanza cada segundo y respeta
   el formato y la zona horaria.
 - [ ] Gráfico: barras, línea y tarta; la leyenda de la tarta va al costado desde 300 px de ancho y debajo si la tarjeta es
-  más estrecha.
+  más estrecha. La cifra de la barra más alta ya no se corta.
 - [ ] Imagen como fondo (⚙ › Usar como fondo), con bloques encima en vidrio, y el ajuste cubrir o contener.
 - [ ] Notas: crear, editar y borrar; otro usuario no ve ni cambia las notas.
 - [ ] Tema claro y oscuro, también en el teléfono; sin elección guardada, sigue el sistema.
+- [ ] Sin probar en el navegador: añadir un bloque encima del fondo hasta el final (el selector pide antes el ancla)
+  y el teléfono.
 
 Conocido:
-- [ ] Los datos de ejemplo del gráfico llegan en inglés (Jan, Feb…) aunque la interfaz esté en español.
-- [ ] `module.json` repite los datos de `manifest.ts`; la prueba `modules.test.cjs` comprueba que coinciden. Con el script
-  de módulos nuevos (fase 5), una sola fuente.
+- [ ] `module.json` repite los datos de `manifest.ts`; la prueba `modules.test.cjs` comprueba que coinciden.
 - [ ] Modo claro: los colores `text-slate-*` se corrigen con reglas en `main.css`. Los componentes nuevos deben usar variables.
 - [ ] Si se apaga Notas, `/notes` queda vacío en lugar de mostrar un aviso.
 - [ ] Las pruebas del panel son de lógica pura y de fuentes; no hay pruebas de componentes React (valorar Testing Library en la fase 6).
@@ -99,10 +102,20 @@ Conocido:
 
 Funciona: Reloj, Gráfico (barras con datos del servidor), Imagen y Texto en Inicio; Notas separadas por usuario (lo
 que escribe el administrador no lo ve el usuario); tema claro/oscuro; la Imagen se marca «Usar como fondo» y ofrece
-apariencia (vidrio 70 % de serie) y «+ Añadir encima…». Pendiente:
-- [ ] Traducciones que faltan: `block_ui.screen.block_title` (sale la clave en el ⚙), las 9 anclas
-  (`block_ui.screen.anchor_tl`…`anchor_br`), `block_ui.screen.move` y `block_ui.modules.also_delete`.
-- [ ] El ⚙ (ventana de opciones) no tiene márgenes interiores: los textos tocan el borde.
-- [ ] En el gráfico, la cifra de la barra más alta se corta arriba («80»); los meses llegan en inglés del servidor.
-- [ ] Sin probar en el navegador: añadir un bloque encima del fondo hasta el final (el selector pide antes el ancla,
-  con los textos sin traducir) y el teléfono.
+apariencia (vidrio 70 % de serie) y «+ Añadir encima…». Pendiente (corregido en la fase 5, sin volver a probar en el
+navegador):
+- [x] Traducciones que faltan: `block_ui.screen.block_title`, las 9 anclas, `block_ui.screen.move` y
+  `block_ui.modules.also_delete`. Una prueba recorre las claves usadas en `src/` y falla si falta alguna.
+- [x] El ⚙ (ventana de opciones) no tiene márgenes interiores: se le dio padding.
+- [x] En el gráfico, la cifra de la barra más alta se cortaba arriba: se dejó margen superior.
+- [x] Los meses llegaban en inglés: el servidor devuelve `m1`…`m7` y el panel los traduce.
+
+## Revisión de la fase 5 en el navegador (07/12/2026)
+
+Funciona: Creador (solo admin) con plantilla y vista previa; el bloque guardado sale en «+ Añadir bloque» y se dibuja
+en un iframe `sandbox="allow-scripts"` leyendo `samples`. `scripts/new-module.sh stock` en una copia temporal: crea el
+módulo y el panel compila. Pendiente:
+- [ ] La plantilla de ejemplo del Creador muestra las claves `m1`…`m7` en lugar de los meses y tiene fondo blanco
+  también en el tema oscuro.
+- [ ] La prueba «MODULES lists the five example modules» exige exactamente cinco: falla en cuanto se crea un módulo
+  con `new-module.sh`. Debe comprobar que están los cinco, no que solo haya cinco.
