@@ -29,7 +29,7 @@ export default function Shell() {
       <div className="flex flex-1 overflow-hidden">
         <aside className="border-r border-border bg-surface w-64 hidden md:flex flex-col">
           <nav className="p-4 space-y-2">
-            {/* Sidebar vacia en la fase 1. Aqui iran los modulos. */}
+            {/* Sidebar empty in phase 1. Modules go here. */}
           </nav>
         </aside>
         <main className="flex-1 overflow-y-auto p-6">

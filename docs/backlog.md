@@ -7,17 +7,21 @@ Plan: `docs/plans/tessera.md`.
 Revisada en el navegador, en escritorio y teléfono: entrar, recordar la sesión al recargar y salir.
 
 Pendiente de la fase 1:
-- [ ] Con una contraseña incorrecta sale «Could not reach the server.»; debe decir «Correo o contraseña incorrectos»
-  (y el aviso de red solo cuando el servidor no responde).
-- [ ] La pantalla de inicio de sesión tiene textos en inglés sin traducir (i18n es/en).
 - [ ] Sin probar: el arranque con Docker (`./run.sh` sin argumentos, `docker compose build`).
 - [ ] Sin repositorio en GitHub (decidir cuenta y si es público).
+- [ ] Las pistas de usuarios de demostración en la pantalla de inicio de sesión («Demo admin…») siguen en inglés.
+
+## Fase 2a — Núcleo puro (hecha el 07/12/2026)
+
+Núcleo sin pantallas copiado de UrbanVisor y limpio en `apps/web/src/core/` (sin aiPlan, explain, pageBlock, styles ni
+core/ui). Claves `tessera:`, ids neutros. 147 pruebas del panel y 8 del servidor pasan; una prueba comprueba que no
+quedan restos del proyecto de origen. Revisado en el navegador: contraseña incorrecta → «Correo o contraseña
+incorrectos»; contraseña buena → Inicio.
 
 ## Fases del plan
 
-- [ ] **Fase 2 — Núcleo**: copiar y limpiar `core/` de UrbanVisor (módulos, opciones, disposición, pantallas, fondo,
-  catálogo, menú, clases de módulo) con sus pruebas; `core/ui` (pantalla de bloques, selector, ⚙, editor del marco,
-  Configuración › Módulos). ~2 días.
+- [ ] **Fase 2b — Núcleo con pantallas**: `core/ui` (pantalla de bloques, selector «+ Añadir bloque», ⚙ de opciones,
+  editor del marco, Configuración › Módulos con sus clases), con sus pruebas. ~1–2 días.
 - [ ] **Fase 3 — Servidor**: estado compartido con validación y tres niveles (de serie, organización, para ti); datos de
   ejemplo; notas. ~1 día.
 - [ ] **Fase 4 — Módulos de ejemplo**: hello, clock, chart, image (fondo), notes; temas y vidrio. ~1 día.

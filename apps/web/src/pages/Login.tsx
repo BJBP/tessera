@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import { apiFetch } from "../api";
+import { apiFetch, ApiError } from "../api";
 import { useSession } from "../session";
 import type { TokenResponse } from "../types";
 
@@ -25,8 +25,13 @@ export default function Login() {
       });
       signIn(data.access_token, { email: data.email, role: data.role });
       navigate("/", { replace: true });
-    } catch {
-      setError("Could not reach the server.");
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 401) {
+        setError(t("wrongCredentials"));
+      } else {
+        // fetch itself failed: the server cannot be reached (no response).
+        setError(t("networkError"));
+      }
     } finally {
       setLoading(false);
     }
