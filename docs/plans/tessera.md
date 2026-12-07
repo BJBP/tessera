@@ -1,6 +1,6 @@
 # Tessera: plantilla modular con módulos, bloques y pantallas de bloques
 
-Estado: **aprobado el 06/12/2026. Fase 1 (esqueleto) y fase 2a (núcleo puro) hechas el 07/12/2026; la fase 2 se divide en 2a (núcleo puro) y 2b (core/ui).**
+Estado: **aprobado el 06/12/2026. Fases 1, 2a y 2b hechas el 07/12/2026; la fase 2 se divide en 2a (núcleo puro) y 2b (core/ui).**
 
 ## Idea
 
