@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-surface: #0f172a;
+  --color-border: #334155;
+  --color-primary: #38bdf8;
+  --surface-2: #1e293b;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-surface);
+  color: #f8fafc;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+button {
+  font-family: inherit;
+}

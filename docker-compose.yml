@@ -1,0 +1,19 @@
+services:
+  server:
+    build: ./apps/server
+    ports:
+      - "8020:8020"
+    env_file:
+      - .env
+    environment:
+      PORT: 8020
+
+  web:
+    build: ./apps/web
+    ports:
+      - "5180:80"
+    env_file:
+      - .env
+    depends_on:
+      server:
+        condition: service_started
