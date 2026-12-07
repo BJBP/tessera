@@ -26,11 +26,15 @@ function flatten(obj, prefix = "", out = new Set()) {
 
 const keysOf = (lang) => flatten(readJson(path.join(root, "src", "locales", `${lang}.json`)));
 
-test("MODULES lists the five example modules, in order", () => {
+test("MODULES includes the five example modules, in their order (new modules may follow them)", () => {
   const index = src("modules", "index.ts");
   const list = index.match(/export const MODULES[^=]*=\s*\[([^\]]*)\]/);
   assert.ok(list, "MODULES is an array literal");
-  assert.deepEqual(list[1].split(",").map((s) => s.trim()).filter(Boolean), IDS);
+  const listed = list[1].split(",").map((s) => s.trim()).filter(Boolean);
+  // The examples must all be there and keep their relative order; a module added by scripts/new-module.sh is fine.
+  const positions = IDS.map((id) => listed.indexOf(id));
+  positions.forEach((pos, i) => assert.ok(pos >= 0, `MODULES lists ${IDS[i]}`));
+  assert.deepEqual([...positions].sort((a, b) => a - b), positions, "the examples keep their order");
   for (const id of IDS) {
     assert.ok(index.includes(`from './${id}/manifest'`), `index.ts imports ${id}`);
     assert.ok(src("modules", id, "manifest.ts").includes(`export const ${id}: ModuleManifest`), `${id} manifest is exported`);

@@ -90,21 +90,25 @@ export function admitRequest(hits: number[], now: number, limit: number = MAX_RE
 
 /** Example block for the Creator: draws the sales sample as bars and reads it through the request protocol. */
 export const EXAMPLE_BLOCK = `<!doctype html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="tessera-reads" content="samples">
 <style>
-  body { margin: 0; padding: 12px; font: 13px system-ui, sans-serif; color: #e2e8f0; background: transparent; }
+  /* Transparent background; the text follows the system light or dark scheme (CanvasText). */
+  :root { color-scheme: light dark; }
+  body { margin: 0; padding: 12px; font: 13px system-ui, sans-serif; color: CanvasText; background: transparent; }
   .bars { display: flex; align-items: stretch; gap: 6px; height: 160px; }
   .bar { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; }
   .bar span { display: block; background: #38bdf8; border-radius: 4px; }
-  .bar small { text-align: center; color: #94a3b8; }
+  .bar small { text-align: center; opacity: 0.7; }
 </style>
 </head>
 <body>
 <div id="app">…</div>
 <script>
+  // The server sends neutral keys (m1 to m7); this map gives the month names shown under the bars.
+  var MONTHS = { m1: "ene", m2: "feb", m3: "mar", m4: "abr", m5: "may", m6: "jun", m7: "jul" };
   var nextId = 1;
   var pending = {};
   window.addEventListener("message", function (event) {
@@ -123,7 +127,7 @@ export const EXAMPLE_BLOCK = `<!doctype html>
   read("samples").then(function (rows) {
     var max = Math.max.apply(null, rows.map(function (r) { return r.value; })) || 1;
     document.getElementById("app").innerHTML = '<div class="bars">' + rows.map(function (r) {
-      return '<div class="bar"><span style="height:' + (r.value / max * 100) + '%"></span><small>' + r.label + '</small></div>';
+      return '<div class="bar"><span style="height:' + (r.value / max * 100) + '%"></span><small>' + (MONTHS[r.label] || "") + '</small></div>';
     }).join("") + "</div>";
   }).catch(function (error) {
     document.getElementById("app").textContent = String(error.message);

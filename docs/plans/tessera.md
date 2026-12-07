@@ -1,6 +1,6 @@
 # Tessera: plantilla modular con módulos, bloques y pantallas de bloques
 
-Estado: **aprobado el 06/12/2026. Fases 1 a 4 hechas el 07/12/2026; la fase 2 se divide en 2a (núcleo puro) y 2b (core/ui).**
+Estado: **aprobado el 06/12/2026. Fases 1 a 6 hechas el 07/12/2026 (revisadas en el navegador en escritorio y teléfono, y con Docker).**
 
 ## Idea
 
@@ -141,6 +141,10 @@ tessera/
    - Script: `scripts/new-module.sh <id>` valida el id, falla si el módulo ya existe, escribe los archivos y después
      edita `index.ts` y las traducciones; si ya están, no los duplica.
 6. **Cierre**: navegador en escritorio y teléfono, README con «Cómo crear un módulo», backlog. ~medio día.
+   Estado: README (en inglés, con «How to create a module», bloques HTML y pruebas), AGENTS.md y backlog hechos. Arreglos
+   de la fase 5 en el código: la prueba de los cinco módulos comprueba que están (no que sean cinco), la plantilla del
+   Creador muestra los meses y usa colores del tema del sistema, y el menú del teléfono tiene su ✕. Pendiente: la
+   revisión en el navegador de escritorio y teléfono (lista en `docs/backlog.md`).
 
 Total ~6 días, delegado en OpenCode con revisión en el navegador en cada fase (copiando en Tessera el script de
 delegación de UrbanVisor).

@@ -66,6 +66,18 @@ test("the example block declares only samples and stays within the size limit", 
   assert.ok(core.EXAMPLE_BLOCK.includes('"tessera:read"'), "the example asks for data with the request message");
 });
 
+test("the example block maps m1 to m7 to month names and reads in light and dark", () => {
+  const html = core.EXAMPLE_BLOCK;
+  const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+  assert.doesNotThrow(() => new Function(script), "the script of the example parses");
+  const map = html.match(/var MONTHS = \{([^}]*)\}/);
+  assert.ok(map, "the example has a month map");
+  assert.deepEqual([...map[1].matchAll(/(m\d):/g)].map((m) => m[1]), ["m1", "m2", "m3", "m4", "m5", "m6", "m7"]);
+  assert.ok(/background:\s*transparent/.test(html), "the background is transparent");
+  assert.ok(/color:\s*CanvasText/.test(html) && /color-scheme:\s*light dark/.test(html), "the text follows the scheme");
+  assert.ok(!/color:\s*#(?:[0-9a-f]{3}){1,2}\b/i.test(html.replace(/#38bdf8/gi, "")), "no fixed text color");
+});
+
 test("the panel and the server list the same readable sources and size limit", () => {
   const py = read("..", "server", "html_block_rules.py");
   const sources = py.match(/READABLE_SOURCES = \(([^)]*)\)/);

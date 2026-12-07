@@ -81,6 +81,19 @@ export default function Shell() {
           <div className="fixed inset-0 z-40 bg-slate-900/30 backdrop-blur-sm" onClick={closeMenu} />
         )}
         <aside className={`border-r border-border bg-surface w-64 flex-col ${asideClasses}`}>
+          {device === "mobile" && (
+            // The header's ☰/✕ sits under this panel, so the panel carries its own close button.
+            <div className="flex justify-end px-4 pt-3">
+              <button
+                type="button"
+                aria-label={t("common.close")}
+                onClick={closeMenu}
+                className="rounded border border-border bg-surface-2 px-3 py-1.5 text-xs text-slate-300 hover:bg-surface-3"
+              >
+                ✕
+              </button>
+            </div>
+          )}
           <nav className="p-4 space-y-2">
             <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground px-4 mb-2">
               {t("appName")}
