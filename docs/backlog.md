@@ -28,8 +28,14 @@ Pendiente de la fase 1:
 
 - [ ] **CLI `tessera`** (después de la fase 3, usa su estado compartido): listar módulos, activarlos o desactivarlos,
   crear pantallas, añadir o quitar bloques y cambiar sus opciones, con salida en JSON (`--json`). Facilita que un agente
-  de IA maneje el proyecto sin navegador. Con pruebas sin red.
-- [ ] **Servidor MCP** sobre la misma lógica de la CLI: las mismas acciones como herramientas para una IA.
+  de IA maneje el proyecto sin navegador. Con pruebas sin red. Hecha con **Typer** (MIT) sobre las mismas rutas del
+  servidor.
+- [ ] **Servidor MCP** sobre la misma lógica de la CLI: las mismas acciones como herramientas para una IA. Con
+  **fastapi_mcp** (MIT), que convierte las rutas de FastAPI en herramientas MCP casi sin código (comprobar licencia y
+  actividad antes de integrarlo).
+- Revisado el 07/12/2026: ningún software hace lo mismo que Tessera (Grafana, Appsmith, Budibase, ToolJet, Directus,
+  Backstage y Refine cubren partes; varios con licencias AGPL, GPL o BSL). Si un proyecto es solo de métricas, Grafana
+  puede bastar sin programar.
 - [ ] **CI en GitHub**: tipos, pruebas del panel y del servidor en cada cambio. Conviene junto a la fase 2.
 - [ ] **Usuarios y permisos reales**: usuarios en la base de datos, roles (administrador, usuario) y permisos que
   declara cada módulo. Hoy solo hay usuarios de demostración.
