@@ -33,8 +33,11 @@ incorrectos»; contraseña buena → Inicio.
   abre en el teléfono con ☰ (panel, se cierra con ✕, Escape o al elegir) y los textos («Empty text block» y las pistas
   de inicio de sesión) están en i18n (es por defecto, en). `typecheck`, `build` y los 158 testes del panel y las 17
   pruebas del servidor pasan.
-- [ ] **Fase 4 — Módulos de ejemplo**: hello, clock, chart, image (fondo), notes; temas y vidrio. ~1 día.
-- [ ] **Fase 4 — Módulos de ejemplo**: hello, clock, chart, image (fondo), notes; temas y vidrio. ~1 día.
+- [x] **Fase 4 — Módulos de ejemplo** (hecha el 07/12/2026, sin revisar en el navegador): registro `apps/web/src/modules/index.ts`
+  (`MODULES`) usado por el store, Inicio y Configuración › Módulos; `hello`, `clock` (reloj de 12 o 24 h con zona horaria),
+  `chart` (barras, línea o tarta con datos del servidor), `image` (fondo con bloques encima) y `notes` (página `/notes`
+  con las notas del servidor; cada usuario solo ve, edita y borra las suyas). Cada módulo tiene `modules/<id>/module.json`.
+  Tema claro y oscuro en la barra superior (`tessera:theme`). Pruebas: 196 del panel y 26 del servidor, todas pasan.
 - [ ] **Fase 5 — Extensible**: bloques HTML propios en marco cerrado y `scripts/new-module.sh`. ~1 día.
 - [ ] **Fase 6 — Cierre**: navegador en escritorio y teléfono; README con «Cómo crear un módulo». ~½ día.
 
@@ -72,3 +75,34 @@ Funciona: un administrador pone un bloque en Inicio y pulsa «Guardar para la or
 navegador, lo ve al entrar; el usuario no tiene ese botón. En el teléfono, ☰ abre el menú. Corregido en la revisión:
 Inicio no pasaba a la pantalla la disposición de la organización (llegaba del servidor pero no se veía). Pendiente:
 - [ ] El menú abierto en el teléfono no muestra ✕ para cerrarlo (se cierra con Escape o al elegir una entrada).
+
+## Pendiente de la fase 4
+
+Sin probar en el navegador: no se arrancaron servidores. Revisar:
+- [ ] Inicio: los bloques de los cinco módulos aparecen en «+ Añadir bloque»; el reloj avanza cada segundo y respeta
+  el formato y la zona horaria.
+- [ ] Gráfico: barras, línea y tarta; la leyenda de la tarta va al costado desde 300 px de ancho y debajo si la tarjeta es
+  más estrecha.
+- [ ] Imagen como fondo (⚙ › Usar como fondo), con bloques encima en vidrio, y el ajuste cubrir o contener.
+- [ ] Notas: crear, editar y borrar; otro usuario no ve ni cambia las notas.
+- [ ] Tema claro y oscuro, también en el teléfono; sin elección guardada, sigue el sistema.
+
+Conocido:
+- [ ] Los datos de ejemplo del gráfico llegan en inglés (Jan, Feb…) aunque la interfaz esté en español.
+- [ ] `module.json` repite los datos de `manifest.ts`; la prueba `modules.test.cjs` comprueba que coinciden. Con el script
+  de módulos nuevos (fase 5), una sola fuente.
+- [ ] Modo claro: los colores `text-slate-*` se corrigen con reglas en `main.css`. Los componentes nuevos deben usar variables.
+- [ ] Si se apaga Notas, `/notes` queda vacío en lugar de mostrar un aviso.
+- [ ] Las pruebas del panel son de lógica pura y de fuentes; no hay pruebas de componentes React (valorar Testing Library en la fase 6).
+
+## Revisión de la fase 4 en el navegador (07/12/2026)
+
+Funciona: Reloj, Gráfico (barras con datos del servidor), Imagen y Texto en Inicio; Notas separadas por usuario (lo
+que escribe el administrador no lo ve el usuario); tema claro/oscuro; la Imagen se marca «Usar como fondo» y ofrece
+apariencia (vidrio 70 % de serie) y «+ Añadir encima…». Pendiente:
+- [ ] Traducciones que faltan: `block_ui.screen.block_title` (sale la clave en el ⚙), las 9 anclas
+  (`block_ui.screen.anchor_tl`…`anchor_br`), `block_ui.screen.move` y `block_ui.modules.also_delete`.
+- [ ] El ⚙ (ventana de opciones) no tiene márgenes interiores: los textos tocan el borde.
+- [ ] En el gráfico, la cifra de la barra más alta se corta arriba («80»); los meses llegan en inglés del servidor.
+- [ ] Sin probar en el navegador: añadir un bloque encima del fondo hasta el final (el selector pide antes el ancla,
+  con los textos sin traducir) y el teléfono.

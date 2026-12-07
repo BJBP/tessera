@@ -14,10 +14,14 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel
 
 from auth import create_access_token, DEMO_USERS, get_current_user, security
+from notes import router as notes_router
+from samples import router as samples_router
 from ui_state import router as ui_state_router
 
 app = FastAPI(title="Tessera", version="0.1.0")
 app.include_router(ui_state_router)
+app.include_router(samples_router)
+app.include_router(notes_router)
 
 cors_origins = [
     origin.strip()

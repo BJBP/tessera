@@ -1,0 +1,9 @@
+{
+  "id": "chart",
+  "name": "Chart",
+  "description": "A chart block (bars, line or pie) with example data from the server.",
+  "version": "0.1.0",
+  "category": "operation",
+  "kind": "blocks",
+  "enabledByDefault": true
+}

@@ -1,18 +1,23 @@
 import { Outlet, NavLink } from "react-router-dom";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useSession } from "../session";
-import { useDevice } from "../core/ui/context";
+import { useDevice, useModuleStatuses } from "../core/ui/context";
+import { modulePages } from "../core/modulePages";
+import { MODULES, hasFeature } from "../modules";
+import ThemeToggle from "./ThemeToggle";
+
+const LINK = (isActive: boolean) =>
+  `block px-4 py-2 rounded-lg text-sm ${isActive ? 'bg-surface-2 text-primary' : 'text-slate-300 hover:bg-surface-3'}`;
 
 export default function Shell() {
   const { t } = useTranslation();
   const { user, signOut } = useSession();
   const device = useDevice();
   const [menuOpen, setMenuOpen] = useState(false);
-
-  if (user == null) {
-    return null;
-  }
+  const statuses = useModuleStatuses(hasFeature);
+  // Pages of the usable modules that show in the menu (e.g. Notes).
+  const pages = useMemo(() => modulePages(MODULES, statuses).filter((p) => !p.hiddenInMenu), [statuses]);
 
   // On a phone the side bar hides behind a panel opened from the top bar:
   // close it with Escape, with ✕, or when the user chooses an item.
@@ -29,6 +34,10 @@ export default function Shell() {
   useEffect(() => {
     if (device === "desktop") setMenuOpen(false);
   }, [device]);
+
+  if (user == null) {
+    return null;
+  }
 
   const closeMenu = () => setMenuOpen(false);
 
@@ -54,6 +63,7 @@ export default function Shell() {
           )}
           <div className="font-bold text-primary">{t("appName")}</div>
           <div className="flex items-center gap-4">
+            <ThemeToggle />
             <span className="text-sm text-slate-300">
               {t("user")}: {user.email}
             </span>
@@ -75,21 +85,18 @@ export default function Shell() {
             <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground px-4 mb-2">
               {t("appName")}
             </div>
-            <NavLink
-              to="/"
-              onClick={closeMenu}
-              className={({ isActive }) => `block px-4 py-2 rounded-lg text-sm ${isActive ? 'bg-surface-2 text-primary' : 'text-slate-300 hover:bg-surface-3'}`}
-            >
+            <NavLink to="/" onClick={closeMenu} className={({ isActive }) => LINK(isActive)}>
               {t("home")}
             </NavLink>
+            {pages.map((page) => (
+              <NavLink key={page.path} to={page.path} onClick={closeMenu} className={({ isActive }) => LINK(isActive)}>
+                {t(page.title)}
+              </NavLink>
+            ))}
             <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground px-4 mb-2 mt-6">
               {t("settings")}
             </div>
-            <NavLink
-              to="/settings/modules"
-              onClick={closeMenu}
-              className={({ isActive }) => `block px-4 py-2 rounded-lg text-sm ${isActive ? 'bg-surface-2 text-primary' : 'text-slate-300 hover:bg-surface-3'}`}
-            >
+            <NavLink to="/settings/modules" onClick={closeMenu} className={({ isActive }) => LINK(isActive)}>
               {t("block_ui.modules.tab")}
             </NavLink>
           </nav>

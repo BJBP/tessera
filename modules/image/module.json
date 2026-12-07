@@ -1,0 +1,9 @@
+{
+  "id": "image",
+  "name": "Image",
+  "description": "An image block that can be the background of a block screen, with blocks on top.",
+  "version": "0.1.0",
+  "category": "operation",
+  "kind": "blocks",
+  "enabledByDefault": true
+}

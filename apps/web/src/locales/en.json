@@ -223,6 +223,121 @@
     "description": "Description"
   },
   "menu": "Menu",
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "switch": "Switch to {{theme}}"
+  },
+  "clock": {
+    "name": "Clock",
+    "description": "A clock in 12 or 24 hours, with a time zone.",
+    "zones": {
+      "browser": "Browser time zone",
+      "utc": "UTC",
+      "lima": "America/Lima",
+      "mexico_city": "America/Mexico_City",
+      "madrid": "Europe/Madrid"
+    },
+    "formats": {
+      "h24": "24 hours",
+      "h12": "12 hours"
+    },
+    "blocks": {
+      "time": {
+        "title": "Clock",
+        "description": "The current time, in 12 or 24-hour format.",
+        "keywords": "time, clock, time zone",
+        "settings": {
+          "format": {
+            "label": "Format",
+            "help": "How the time is shown."
+          },
+          "timezone": {
+            "label": "Time zone",
+            "help": "The zone the time is taken from."
+          }
+        }
+      }
+    }
+  },
+  "chart": {
+    "name": "Chart",
+    "description": "A bar, line or pie chart with example data.",
+    "loading": "Loading data…",
+    "error": "The chart data could not be loaded.",
+    "series": {
+      "sales": "Sales",
+      "visits": "Visits"
+    },
+    "kinds": {
+      "bar": "Bars",
+      "line": "Line",
+      "pie": "Pie"
+    },
+    "blocks": {
+      "basic": {
+        "title": "Chart",
+        "description": "Bars, a line or a pie with example data.",
+        "keywords": "chart, bars, pie, line",
+        "settings": {
+          "series": {
+            "label": "Series",
+            "help": "Which example data is shown."
+          },
+          "kind": {
+            "label": "Type",
+            "help": "Bars, line or pie."
+          }
+        }
+      }
+    }
+  },
+  "image": {
+    "name": "Image",
+    "description": "An image that can be the background of a screen, with blocks on top.",
+    "alt": "Image",
+    "fit": {
+      "cover": "Cover",
+      "contain": "Contain"
+    },
+    "blocks": {
+      "background": {
+        "title": "Image",
+        "description": "An image. With ⚙ › Use as background, blocks go on top of it.",
+        "keywords": "image, background, photo",
+        "settings": {
+          "url": {
+            "label": "Address",
+            "help": "A path on this server (/…) or an https address. If it is not valid, the example image is used."
+          },
+          "fit": {
+            "label": "Fit",
+            "help": "Cover fills the whole box; contain shows the whole image."
+          }
+        }
+      }
+    }
+  },
+  "notes": {
+    "name": "Notes",
+    "description": "A page to create, edit and delete your notes, saved on the server.",
+    "title": "Notes",
+    "intro": "Only you see your notes. They are saved on the server.",
+    "new_label": "New note",
+    "placeholder": "Write a note…",
+    "add": "Add note",
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "confirm_delete": "Delete this note? It cannot be undone.",
+    "updated": "Updated on {{date}}",
+    "too_short": "Write something before saving.",
+    "too_long": "At most {{max}} characters.",
+    "empty": "You have no notes yet.",
+    "loading": "Loading notes…",
+    "error": "The action could not be completed. Check the connection and try again."
+  },
   "hello": {
     "name": "Hello",
     "description": "A text block with one option. Template for writing other blocks.",

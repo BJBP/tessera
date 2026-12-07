@@ -1,0 +1,9 @@
+{
+  "id": "clock",
+  "name": "Clock",
+  "description": "A clock block: 12 or 24 hours, with a time zone.",
+  "version": "0.1.0",
+  "category": "operation",
+  "kind": "blocks",
+  "enabledByDefault": true
+}

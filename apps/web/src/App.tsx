@@ -1,3 +1,4 @@
+import { useMemo, type ComponentType } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { SessionProvider, useSession } from "./session";
 import Login from "./pages/Login";
@@ -7,10 +8,12 @@ import ModulesSettings from "./pages/ModulesSettings";
 import { createUiStore } from "./core/ui/uiStore";
 import { localUiStore } from "./core/storage/localUiStore";
 import { UiContext } from "./core/ui/context";
-import { hello } from "./modules/hello/manifest";
+import { useModuleStatuses } from "./core/ui/context";
+import { modulePages } from "./core/modulePages";
+import { MODULES, hasFeature } from "./modules";
 
-/** The block UI store: the catalog (here: the `hello` example module) and this browser's localStorage. */
-const uiStore = createUiStore([hello], localUiStore);
+/** The block UI store: every module in the catalog (modules/index.ts) and this browser's localStorage. */
+const uiStore = createUiStore(MODULES, localUiStore);
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { user, loading } = useSession();
@@ -20,18 +23,31 @@ function ProtectedRoute({ children }: { children: React.ReactNode }) {
   return user == null ? <Navigate to="/login" replace /> : <>{children}</>;
 }
 
+/** The routes: the fixed ones, then one per page of a usable module (e.g. /notes). */
+function AppRoutes() {
+  const statuses = useModuleStatuses(hasFeature);
+  const pages = useMemo(() => modulePages(MODULES, statuses), [statuses]);
+  return (
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route path="/" element={<ProtectedRoute><Shell /></ProtectedRoute>}>
+        <Route index element={<Home />} />
+        <Route path="settings/modules" element={<ModulesSettings />} />
+        {pages.map((page) => {
+          const Page = page.Component as unknown as ComponentType;
+          return <Route key={page.path} path={page.path.replace(/^\//, "")} element={<Page />} />;
+        })}
+      </Route>
+    </Routes>
+  );
+}
+
 export default function App() {
   return (
     <SessionProvider uiStore={uiStore}>
       <UiContext.Provider value={uiStore}>
         <BrowserRouter>
-          <Routes>
-            <Route path="/login" element={<Login />} />
-            <Route path="/" element={<ProtectedRoute><Shell /></ProtectedRoute>}>
-              <Route index element={<Home />} />
-              <Route path="settings/modules" element={<ModulesSettings />} />
-            </Route>
-          </Routes>
+          <AppRoutes />
         </BrowserRouter>
       </UiContext.Provider>
     </SessionProvider>

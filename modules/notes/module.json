@@ -1,0 +1,9 @@
+{
+  "id": "notes",
+  "name": "Notes",
+  "description": "A page to create, edit and delete your notes, saved on the server.",
+  "version": "0.1.0",
+  "category": "operation",
+  "kind": "fixed",
+  "enabledByDefault": true
+}

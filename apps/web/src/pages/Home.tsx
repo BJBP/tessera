@@ -2,9 +2,10 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import type { ScreenBlock } from "../core/ui/BlockScreen";
 import BlockScreen from "../core/ui/BlockScreen";
-import { useUi } from "../core/ui/context";
+import { useModuleStatuses, useUi } from "../core/ui/context";
+import { isUsable } from "../core/moduleRegistry";
 import { parseScreen } from "../core/screenLayout";
-import { hello } from "../modules/hello/manifest";
+import { MODULES, hasFeature } from "../modules";
 
 export default function Home() {
   const { t } = useTranslation();
@@ -13,19 +14,23 @@ export default function Home() {
   /** The organization's arrangement as loaded from the server (null until there is one). */
   const orgRaw = useUi((s) => s.screens['home'] ?? null);
   const org = useMemo(() => parseScreen(orgRaw), [orgRaw]);
-  // The blocks the `hello` module offers to block screens (Home, …), translated for the picker.
-  const blocks: ScreenBlock[] = (hello.screenBlocks ?? []).map((b) => ({
-    id: b.id,
-    label: t(b.title),
-    description: b.description ? t(b.description) : undefined,
-    minHeight: b.minHeight,
-    multiple: b.multiple,
-    group: b.group ? t(b.group) : t("hello.name"),
-    keywords: b.keywords ?? "",
-    options: b.options,
-    Component: b.Component,
-    Settings: b.Settings,
-  }));
+  const statuses = useModuleStatuses(hasFeature);
+  // The block-screen blocks of every usable module, translated for the picker.
+  const blocks = useMemo<ScreenBlock[]>(() => MODULES
+    .filter((m) => isUsable(statuses[m.id]))
+    .flatMap((m) => (m.screenBlocks ?? []).map((b) => ({
+      id: b.id,
+      label: t(b.title),
+      description: b.description ? t(b.description) : undefined,
+      minHeight: b.minHeight,
+      multiple: b.multiple,
+      group: b.group ? t(b.group) : t(m.name),
+      keywords: b.keywords ? t(b.keywords) : "",
+      options: b.options,
+      reads: b.reads,
+      Component: b.Component,
+      Settings: b.Settings,
+    }))), [statuses, t]);
   return (
     <BlockScreen
       screenId="home"

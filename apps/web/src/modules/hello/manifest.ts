@@ -1,6 +1,6 @@
 /**
  * The `hello` module: one block screen block, `hello.text`. A module manifest keeps only code;
- * its data (id, name, description…) comes from `modules/hello/module.json`.
+ * its id, version and category are copied in `modules/hello/module.json`; a test checks that both agree.
  */
 import type { ModuleManifest } from '../../core/types';
 import { type OptionSpec } from '../../core/settingsSchema';

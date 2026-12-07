@@ -223,6 +223,121 @@
     "description": "Descripción"
   },
   "menu": "Menú",
+  "theme": {
+    "light": "Claro",
+    "dark": "Oscuro",
+    "switch": "Cambiar a {{theme}}"
+  },
+  "clock": {
+    "name": "Reloj",
+    "description": "Un reloj de 12 o 24 horas, con zona horaria.",
+    "zones": {
+      "browser": "Zona del navegador",
+      "utc": "UTC",
+      "lima": "America/Lima",
+      "mexico_city": "America/Mexico_City",
+      "madrid": "Europe/Madrid"
+    },
+    "formats": {
+      "h24": "24 horas",
+      "h12": "12 horas"
+    },
+    "blocks": {
+      "time": {
+        "title": "Reloj",
+        "description": "La hora actual, en formato de 12 o 24 horas.",
+        "keywords": "hora, reloj, zona horaria",
+        "settings": {
+          "format": {
+            "label": "Formato",
+            "help": "Cómo se muestra la hora."
+          },
+          "timezone": {
+            "label": "Zona horaria",
+            "help": "La zona de la que se toma la hora."
+          }
+        }
+      }
+    }
+  },
+  "chart": {
+    "name": "Gráfico",
+    "description": "Un gráfico de barras, línea o tarta con datos de ejemplo.",
+    "loading": "Cargando datos…",
+    "error": "No se pudieron cargar los datos del gráfico.",
+    "series": {
+      "sales": "Ventas",
+      "visits": "Visitas"
+    },
+    "kinds": {
+      "bar": "Barras",
+      "line": "Línea",
+      "pie": "Tarta"
+    },
+    "blocks": {
+      "basic": {
+        "title": "Gráfico",
+        "description": "Barras, línea o tarta con datos de ejemplo.",
+        "keywords": "gráfico, barras, tarta, línea",
+        "settings": {
+          "series": {
+            "label": "Serie",
+            "help": "Qué datos de ejemplo se muestran."
+          },
+          "kind": {
+            "label": "Tipo",
+            "help": "Barras, línea o tarta."
+          }
+        }
+      }
+    }
+  },
+  "image": {
+    "name": "Imagen",
+    "description": "Una imagen que puede ser el fondo de una pantalla, con bloques encima.",
+    "alt": "Imagen",
+    "fit": {
+      "cover": "Cubrir",
+      "contain": "Contener"
+    },
+    "blocks": {
+      "background": {
+        "title": "Imagen",
+        "description": "Una imagen. Con ⚙ › Usar como fondo, los bloques se ponen encima.",
+        "keywords": "imagen, fondo, foto",
+        "settings": {
+          "url": {
+            "label": "Dirección",
+            "help": "Ruta de este servidor (/…) o dirección https. Si no es válida, se usa la imagen de ejemplo."
+          },
+          "fit": {
+            "label": "Ajuste",
+            "help": "Cubrir llena toda la caja; contener muestra la imagen entera."
+          }
+        }
+      }
+    }
+  },
+  "notes": {
+    "name": "Notas",
+    "description": "Una página para crear, editar y borrar tus notas, guardadas en el servidor.",
+    "title": "Notas",
+    "intro": "Solo tú ves tus notas. Se guardan en el servidor.",
+    "new_label": "Nueva nota",
+    "placeholder": "Escribe una nota…",
+    "add": "Añadir nota",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "edit": "Editar",
+    "delete": "Borrar",
+    "confirm_delete": "¿Borrar esta nota? No se puede deshacer.",
+    "updated": "Actualizada el {{date}}",
+    "too_short": "Escribe algo antes de guardar.",
+    "too_long": "Máximo {{max}} caracteres.",
+    "empty": "Todavía no tienes notas.",
+    "loading": "Cargando notas…",
+    "error": "No se pudo completar la acción. Revisa la conexión e inténtalo de nuevo."
+  },
   "hello": {
     "name": "Hola",
     "description": "Un bloque de texto con una opción. Plantilla para escribir otros bloques.",

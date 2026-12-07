@@ -4,5 +4,6 @@
   "description": "A text block with one option. Template for writing other blocks.",
   "version": "0.1.0",
   "category": "operation",
+  "kind": "blocks",
   "enabledByDefault": true
 }
