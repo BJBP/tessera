@@ -26,6 +26,10 @@ Pendiente de la fase 1:
 
 ## Sugerencias (fuera del plan, por orden de valor)
 
+- [ ] **CLI `tessera`** (después de la fase 3, usa su estado compartido): listar módulos, activarlos o desactivarlos,
+  crear pantallas, añadir o quitar bloques y cambiar sus opciones, con salida en JSON (`--json`). Facilita que un agente
+  de IA maneje el proyecto sin navegador. Con pruebas sin red.
+- [ ] **Servidor MCP** sobre la misma lógica de la CLI: las mismas acciones como herramientas para una IA.
 - [ ] **CI en GitHub**: tipos, pruebas del panel y del servidor en cada cambio. Conviene junto a la fase 2.
 - [ ] **Usuarios y permisos reales**: usuarios en la base de datos, roles (administrador, usuario) y permisos que
   declara cada módulo. Hoy solo hay usuarios de demostración.
