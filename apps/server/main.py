@@ -13,25 +13,11 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel
 
-JWT_SECRET = os.getenv("JWT_SECRET", "change-me-in-production")
-JWT_ALGORITHM = os.getenv("JWT_ALGORITHM", "HS256")
-JWT_EXPIRE_MINUTES = int(os.getenv("JWT_EXPIRE_MINUTES", "60"))
-
-DEMO_USERS = {
-    os.getenv("DEMO_ADMIN_EMAIL", "admin@example.com"): {
-        "email": os.getenv("DEMO_ADMIN_EMAIL", "admin@example.com"),
-        "password": os.getenv("DEMO_ADMIN_PASSWORD", "admin123"),
-        "role": os.getenv("DEMO_ADMIN_ROLE", "admin"),
-    },
-    os.getenv("DEMO_USER_EMAIL", "user@example.com"): {
-        "email": os.getenv("DEMO_USER_EMAIL", "user@example.com"),
-        "password": os.getenv("DEMO_USER_PASSWORD", "user123"),
-        "role": os.getenv("DEMO_USER_ROLE", "user"),
-    },
-}
+from auth import create_access_token, DEMO_USERS, get_current_user, security
+from ui_state import router as ui_state_router
 
 app = FastAPI(title="Tessera", version="0.1.0")
-security = HTTPBearer(auto_error=False)
+app.include_router(ui_state_router)
 
 cors_origins = [
     origin.strip()
@@ -63,47 +49,6 @@ class TokenResponse(BaseModel):
 class UserResponse(BaseModel):
     email: str
     role: str
-
-
-def create_access_token(email: str, role: str) -> str:
-    now = datetime.now(timezone.utc)
-    expire = now + timedelta(minutes=JWT_EXPIRE_MINUTES)
-    payload = {
-        "sub": email,
-        "role": role,
-        "iat": now,
-        "exp": expire,
-    }
-    return jwt.encode(payload, JWT_SECRET, algorithm=JWT_ALGORITHM)
-
-
-def get_current_user(
-    credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(security)]
-) -> dict:
-    if credentials is None:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Not authenticated",
-            headers={"WWW-Authenticate": "Bearer"},
-        )
-    try:
-        payload = jwt.decode(
-            credentials.credentials, JWT_SECRET, algorithms=[JWT_ALGORITHM]
-        )
-    except jwt.PyJWTError:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid token",
-            headers={"WWW-Authenticate": "Bearer"},
-        )
-    email = payload.get("sub")
-    if email is None:
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid token",
-            headers={"WWW-Authenticate": "Bearer"},
-        )
-    return DEMO_USERS.get(email)
 
 
 @app.get("/api/health")

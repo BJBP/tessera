@@ -7,6 +7,7 @@ __pycache__/
 .pytest_cache/
 *.db
 *.sqlite
+data/
 .env
 .env.local
 .idea/

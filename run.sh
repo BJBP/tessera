@@ -19,7 +19,9 @@ case "$command" in
     set -a
     . ./.env
     set +a
-    (cd apps/server && .venv/bin/python -m uvicorn main:app --reload --port "${SERVER_PORT:-8020}") &
+    # --reload-dir . watches only the server package (not .venv); watchfiles
+    # (in requirements.txt) skips hidden directories such as .venv by default.
+    (cd apps/server && .venv/bin/python -m uvicorn main:app --reload --reload-dir . --port "${SERVER_PORT:-8020}") &
     server_pid=$!
     (cd apps/web && npm run dev) &
     web_pid=$!
