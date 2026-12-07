@@ -1,18 +1,36 @@
 # Backlog — Tessera
 
-## Fase 1 — Esqueleto (en curso)
+Plan: `docs/plans/tessera.md`.
 
-- [x] Repositorio, LICENSE (MIT, Tessera contributors), .gitignore, .gitattributes, run.sh, docker-compose.yml
-- [x] README.md (inglés) y AGENTS.md (español)
-- [x] Servidor FastAPI: GET /api/health, POST /api/auth/login con usuarios de demostración y JWT, GET /api/auth/me
-- [x] Panel Vite + React 18 + TypeScript: login que llama al servidor y guarda el token, marco con barra superior (nombre de app y usuario, salir), barra lateral vacía, página Inicio con "Aquí irán tus bloques", tema oscuro con variables CSS
-- [x] Pruebas del servidor: tests/test_auth.py (login bueno, malo, me con y sin token)
-- [x] Pruebas del panel: tests/smoke.test.cjs que lee package.json y comprueba los scripts dev, build, typecheck
-- [ ] Arranque completo con Docker Compose (`./run.sh`) — pendiente de red/Docker
-- [ ] Flujo de login end-to-end en el navegador contra el servidor vivo
-- [ ] Construir imágenes Docker: `docker compose build`
-- [ ] Núcleo puro en `apps/web/src/core` (fase 2, copiado y limpiado de UrbanVisor)
+## Fase 1 — Esqueleto (hecha el 07/12/2026)
 
-Lo que no se pudo probar en esta fase: arranque completo con Docker Compose y login end-to-end en el navegador contra el servidor vivo.
+Revisada en el navegador, en escritorio y teléfono: entrar, recordar la sesión al recargar y salir.
 
-- Fase 1 hecha el 07/12/2026 (revisada en el navegador: entrar, recordar sesión, salir; escritorio y teléfono). Pendiente para la fase 2: con una contraseña incorrecta sale «Could not reach the server.» en lugar de «Correo o contraseña incorrectos», y la pantalla de inicio de sesión tiene textos en inglés sin traducir. Sin probar: el arranque con Docker (`./run.sh` sin argumentos).
+Pendiente de la fase 1:
+- [ ] Con una contraseña incorrecta sale «Could not reach the server.»; debe decir «Correo o contraseña incorrectos»
+  (y el aviso de red solo cuando el servidor no responde).
+- [ ] La pantalla de inicio de sesión tiene textos en inglés sin traducir (i18n es/en).
+- [ ] Sin probar: el arranque con Docker (`./run.sh` sin argumentos, `docker compose build`).
+- [ ] Sin repositorio en GitHub (decidir cuenta y si es público).
+
+## Fases del plan
+
+- [ ] **Fase 2 — Núcleo**: copiar y limpiar `core/` de UrbanVisor (módulos, opciones, disposición, pantallas, fondo,
+  catálogo, menú, clases de módulo) con sus pruebas; `core/ui` (pantalla de bloques, selector, ⚙, editor del marco,
+  Configuración › Módulos). ~2 días.
+- [ ] **Fase 3 — Servidor**: estado compartido con validación y tres niveles (de serie, organización, para ti); datos de
+  ejemplo; notas. ~1 día.
+- [ ] **Fase 4 — Módulos de ejemplo**: hello, clock, chart, image (fondo), notes; temas y vidrio. ~1 día.
+- [ ] **Fase 5 — Extensible**: bloques HTML propios en marco cerrado y `scripts/new-module.sh`. ~1 día.
+- [ ] **Fase 6 — Cierre**: navegador en escritorio y teléfono; README con «Cómo crear un módulo». ~½ día.
+
+## Sugerencias (fuera del plan, por orden de valor)
+
+- [ ] **CI en GitHub**: tipos, pruebas del panel y del servidor en cada cambio. Conviene junto a la fase 2.
+- [ ] **Usuarios y permisos reales**: usuarios en la base de datos, roles (administrador, usuario) y permisos que
+  declara cada módulo. Hoy solo hay usuarios de demostración.
+- [ ] **Migraciones de la base de datos** (Alembic) para que cada proyecto pueda cambiar sus tablas sin perder datos.
+- [ ] **Cómo llegan las mejoras del núcleo a los proyectos ya creados**: a mano al principio; paquete `@tessera/core`
+  cuando el núcleo se estabilice (el nombre `tessera` en npm está ocupado; el ámbito `@tessera` estaba libre).
+- [ ] Módulos opcionales más adelante: chat de IA con respuestas hechas de bloques, paquete `.zip` de módulo,
+  exportar e importar pantallas.
