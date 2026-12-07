@@ -1,6 +1,6 @@
 # Tessera: plantilla modular con módulos, bloques y pantallas de bloques
 
-Estado: **propuesto el 06/12/2026; pendiente de aprobar.**
+Estado: **aprobado el 06/12/2026. Fase 1 (esqueleto) en curso.**
 
 ## Idea
 
