@@ -1,6 +1,6 @@
+import { Outlet, NavLink } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useSession } from "../session";
-import Home from "../pages/Home";
 
 export default function Shell() {
   const { t } = useTranslation();
@@ -29,11 +29,22 @@ export default function Shell() {
       <div className="flex flex-1 overflow-hidden">
         <aside className="border-r border-border bg-surface w-64 hidden md:flex flex-col">
           <nav className="p-4 space-y-2">
-            {/* Sidebar empty in phase 1. Modules go here. */}
+            <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground px-4 mb-2">
+              {t("appName")}
+            </div>
+            <NavLink to="/" className={({ isActive }) => `block px-4 py-2 rounded-lg text-sm ${isActive ? 'bg-surface-2 text-primary' : 'text-slate-300 hover:bg-surface-3'}`}>
+              {t("home")}
+            </NavLink>
+            <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground px-4 mb-2 mt-6">
+              {t("settings")}
+            </div>
+            <NavLink to="/settings/modules" className={({ isActive }) => `block px-4 py-2 rounded-lg text-sm ${isActive ? 'bg-surface-2 text-primary' : 'text-slate-300 hover:bg-surface-3'}`}>
+              {t("block_ui.modules.tab")}
+            </NavLink>
           </nav>
         </aside>
         <main className="flex-1 overflow-y-auto p-6">
-          <Home />
+          <Outlet />
         </main>
       </div>
     </div>

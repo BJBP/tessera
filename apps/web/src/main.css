@@ -4,9 +4,18 @@
 
 :root {
   --color-surface: #0f172a;
+  --color-surface-elevated: #1e293b;
   --color-border: #334155;
   --color-primary: #38bdf8;
+  --color-primary-light: #7dd3fc;
+  --color-primary-foreground: #0f172a;
   --surface-2: #1e293b;
+  --surface-3: #334155;
+  --surface-4: #475569;
+  --color-background: #0f172a;
+  --color-background-alt: #1e293b;
+  --color-foreground: #f8fafc;
+  --text-muted-foreground: #94a3b8;
 }
 
 body {

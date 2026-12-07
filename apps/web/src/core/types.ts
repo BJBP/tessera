@@ -104,7 +104,7 @@ export interface ScreenBlockSpec {
   description?: string;
   /** Smallest height that still works (e.g. a map: 'm'); smaller choices are disabled. Default: 'auto'. */
   minHeight?: 's' | 'm' | 'l';
-  /** The block can be added several times; each copy gets its own id (`ai.chat`, `ai.chat~2`…) and settings. */
+  /** The block can be added several times; each copy gets its own id (`hello.text`, `hello.text~2`…) and settings. */
   multiple?: boolean;
   /** i18n key of the group it belongs to in the picker; defaults to the module's name. */
   group?: string;

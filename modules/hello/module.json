@@ -1,0 +1,8 @@
+{
+  "id": "hello",
+  "name": "Hello",
+  "description": "A text block with one option. Template for writing other blocks.",
+  "version": "0.1.0",
+  "category": "operation",
+  "enabledByDefault": true
+}

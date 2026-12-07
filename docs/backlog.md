@@ -20,8 +20,13 @@ incorrectos»; contraseña buena → Inicio.
 
 ## Fases del plan
 
-- [ ] **Fase 2b — Núcleo con pantallas**: `core/ui` (pantalla de bloques, selector «+ Añadir bloque», ⚙ de opciones,
-  editor del marco, Configuración › Módulos con sus clases), con sus pruebas. ~1–2 días.
+- [x] **Fase 2b — Núcleo con pantallas** (hecha el 07/12/2026): `core/ui` limpio (sin IA, chat, mapas, cámaras, `Monitor`,
+  `uv360`, `aiPlan`, `styles`/`StylePicker`/`useStyles`, `explain`), componentes base `Button`, `Input`, `Modal`,
+  `StyledSelect` + `LensFilter`, traducciones es/en con solo las claves usadas, módulo `hello` con bloque `hello.text`
+  y opción `text`, «Inicio» (`/`) con `BlockScreen` (✏, «+ Añadir bloque», ⚙, «Listo», localStorage `tessera:screen:`)
+  y Configuración › Módulos en `/settings/modules` con `ModulesPanel` y enlace en el menú lateral. Pruebas nuevas:
+  Inicio usa `BlockScreen`, existe `hello.text`, ruta `/settings/modules`, `no-leftovers` cubre `src/core/ui` y
+  `src/components` (`chat`, `aiPlan`, `Monitor`). `typecheck`, `build` y `test` pasan (150 pruebas).
 - [ ] **Fase 3 — Servidor**: estado compartido con validación y tres niveles (de serie, organización, para ti); datos de
   ejemplo; notas. ~1 día.
 - [ ] **Fase 4 — Módulos de ejemplo**: hello, clock, chart, image (fondo), notes; temas y vidrio. ~1 día.
@@ -48,3 +53,12 @@ incorrectos»; contraseña buena → Inicio.
   cuando el núcleo se estabilice (el nombre `tessera` en npm está ocupado; el ámbito `@tessera` estaba libre).
 - [ ] Módulos opcionales más adelante: chat de IA con respuestas hechas de bloques, paquete `.zip` de módulo,
   exportar e importar pantallas.
+
+## Revisión de la fase 2b en el navegador (07/12/2026)
+
+Funciona: Inicio como pantalla de bloques (✏, «+ Añadir bloque», «Hola › Texto», «Listo», se mantiene al recargar);
+Configuración › Módulos con la sección BLOQUES. Pendiente:
+- [ ] En el teléfono no hay menú (sin botón ☰): no se llega a Configuración › Módulos.
+- [ ] El bloque «Texto» vacío dice «Empty text block» en inglés.
+- [ ] `./run.sh dev`: el servidor con `--reload` vigila toda la carpeta (también `.venv`) y se quedó colgado gastando
+  CPU; limitar con `--reload-dir` a los archivos del servidor.

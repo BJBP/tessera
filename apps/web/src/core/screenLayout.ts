@@ -21,10 +21,10 @@ export const HEIGHTS: readonly Height[] = ['auto', 's', 'm', 'l', 'full'];
 /** Fixed heights in px (the whole screen is measured by the screen itself). */
 export const HEIGHT_PX: Record<'s' | 'm' | 'l', number> = { s: 200, m: 360, l: 560 };
 
-/** Separator between a block base id and its copy number: 'ai.chat~2' is the second copy of 'ai.chat'. */
+/** Separator between a block base id and its copy number: 'hello.text~2' is the second copy of 'hello.text'. */
 export const INSTANCE_SEP = '~';
 
-/** Base id of a block: everything before the first INSTANCE_SEP ('ai.chat~2' → 'ai.chat'; 'html:abc' → 'html:abc'). */
+/** Base id of a block: everything before the first INSTANCE_SEP ('hello.text~2' → 'hello.text'; 'html:abc' → 'html:abc'). */
 export function baseOf(id: string): string {
   const at = id.indexOf(INSTANCE_SEP);
   return at < 0 ? id : id.slice(0, at);

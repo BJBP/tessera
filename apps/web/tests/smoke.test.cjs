@@ -65,3 +65,27 @@ test("Login.tsx uses apiFetch", () => {
     "Login.tsx does not call an absolute server URL"
   );
 });
+
+test("Home.tsx renders the home screen with BlockScreen", () => {
+  const homePath = path.join(src, "pages", "Home.tsx");
+  assert.ok(fs.existsSync(homePath), "src/pages/Home.tsx exists");
+  const content = fs.readFileSync(homePath, "utf8");
+  assert.ok(/BlockScreen/.test(content), "Home.tsx uses BlockScreen");
+  assert.ok(/screenId="home"/.test(content), "Home.tsx uses screenId home");
+});
+
+test("hello module offers hello.text with a text option", () => {
+  const manifestPath = path.join(src, "modules", "hello", "manifest.ts");
+  assert.ok(fs.existsSync(manifestPath), "src/modules/hello/manifest.ts exists");
+  const content = fs.readFileSync(manifestPath, "utf8");
+  assert.ok(/hello\.text/.test(content), "manifest declares the hello.text block");
+  assert.ok(/key: 'text'/.test(content), "manifest declares the text option");
+});
+
+test("App.tsx routes /settings/modules to ModulesSettings", () => {
+  const appPath = path.join(src, "App.tsx");
+  assert.ok(fs.existsSync(appPath), "src/App.tsx exists");
+  const content = fs.readFileSync(appPath, "utf8");
+  assert.ok(/settings\/modules/.test(content), "App.tsx has the settings/modules route");
+  assert.ok(/ModulesSettings/.test(content), "App.tsx renders ModulesSettings");
+});

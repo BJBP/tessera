@@ -1,5 +1,7 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
+import esResources from "./locales/es.json";
+import enResources from "./locales/en.json";
 
 const resources = {
   en: {
@@ -17,6 +19,8 @@ const resources = {
       blocks: "Here go your blocks",
       signOut: "Sign out",
       user: "User",
+      settings: "Settings",
+      ...enResources,
     },
   },
   es: {
@@ -34,6 +38,8 @@ const resources = {
       blocks: "Aquí irán tus bloques",
       signOut: "Salir",
       user: "Usuario",
+      settings: "Configuración",
+      ...esResources,
     },
   },
 };

@@ -8,7 +8,7 @@ const path = require("node:path");
 
 const root = path.resolve(process.cwd());
 const src = path.join(root, "src");
-const banned = ["uv360", "UrbanVisor", "Trujillo", "camera", "map."];
+const banned = ["uv360", "UrbanVisor", "Trujillo", "camera", "map.", "chat", "aiPlan", "Monitor"];
 const spanishCommentWords = [/ que /, / los /, / del /];
 
 function collectFiles(dir, files = []) {
